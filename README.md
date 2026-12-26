@@ -75,7 +75,6 @@ Why zero-dependency matters for security tooling: the auditor you run in CI shou
 | [scopecreep](https://github.com/xuange-hu/scopecreep) | OAuth/API permission scope creep analyzer. |
 | [rotary](https://github.com/xuange-hu/rotary) | Credential rotation proof engine. |
 | [orphankey](https://github.com/xuange-hu/orphankey) | Orphan key and stale revocation detector. |
-| [drillproof](https://github.com/xuange-hu/drillproof) | Backup restore drill verifier. |
 | [credplane](https://github.com/xuange-hu/credplane) | Credential-scope × egress-sink intersection auditor — where a leaked credential can actually go. |
 | [domainbind](https://github.com/xuange-hu/domainbind) | Credential domain-binding enforcement auditor. |
 | [authchain](https://github.com/xuange-hu/authchain) | Delegated authorization-chain integrity detector. |
@@ -219,6 +218,8 @@ Not zero-dependency, but mature and worth pairing with the above:
 ## Contributing
 
 PRs adding a zero-dependency, evidence-first tool are welcome. One-line rule: if a finding cannot cite where it came from (`file:line` or byte range), it does not belong here.
+
+CI runs `python tools/check_list.py --fleet ../security-fleet/data.json` (after checking out `xuange-hu/security-fleet` into `.fleet`): it checks the header tool/fleet counts, duplicate rows, Contents anchors, and that every linked repository exists in the security-fleet index. Run `python tools/check_list.py --fleet path/to/security-fleet/data.json` locally before opening a PR.
 
 ## License
 
